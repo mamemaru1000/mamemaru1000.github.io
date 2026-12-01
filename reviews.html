@@ -11,7 +11,7 @@
   <title>読書感想 — まめ丸</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg:        #faf8f4;
@@ -30,7 +30,7 @@
       --radius-sm: 0.75rem;
       --radius-md: 1.25rem;
       --font: "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
-      --serif: "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+      --serif: var(--font);
     }
     *,*::before,*::after{box-sizing:border-box}
     body{
@@ -82,7 +82,7 @@
     }
     .review-spine span{
       writing-mode:vertical-rl;
-      font-family:var(--serif);font-weight:700;font-size:.9rem;letter-spacing:.12em;
+      font-family:var(--font);font-weight:700;font-size:.9rem;letter-spacing:.12em;
       color:rgba(255,255,255,.92);
       max-height:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     }
@@ -95,29 +95,11 @@
       padding:.15rem .55rem;border-radius:100px;
     }
     .review-date{font-size:.75rem;color:var(--text3)}
-    .review-title{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.45;margin:0 0 .25rem;color:var(--text)}
+    .review-title{font-family:var(--font);font-size:1.25rem;font-weight:700;line-height:1.45;margin:0 0 .25rem;color:var(--text)}
     .review-author{font-size:.8125rem;color:var(--text3);margin:0 0 1rem}
-    .review-summary{font-size:.9375rem;color:var(--text2);margin:0}
-
-    /* 続きを読む */
-    .review details{margin-top:1rem}
-    .review summary{
-      list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4em;
-      font-size:.8125rem;font-weight:600;color:var(--primary);
-      padding:.45rem 1rem;border:1px solid var(--border);border-radius:100px;background:rgba(255,255,255,.5);
-      transition:background .2s,border-color .2s,color .2s;
-    }
-    .review summary::-webkit-details-marker{display:none}
-    .review summary:hover{background:var(--bg2);border-color:var(--border-h);color:var(--primary-h)}
-    .review summary svg{width:13px;height:13px;transition:transform .2s}
-    .review details[open] summary svg{transform:rotate(180deg)}
-    .review summary .when-open{display:none}
-    .review details[open] summary .when-open{display:inline}
-    .review details[open] summary .when-closed{display:none}
-
     .review-full{
-      margin-top:1.25rem;padding-top:1.25rem;border-top:1px dashed var(--border-h);
-      font-family:var(--serif);font-size:.96875rem;line-height:1.95;color:var(--text);
+      
+      font-family:var(--font);font-size:.96875rem;line-height:1.95;color:var(--text);
     }
     .review-full p{margin:0 0 1em}
     .review-full p:last-child{margin-bottom:0}
@@ -130,6 +112,7 @@
       margin:2em 0 .75em;padding-left:.6em;border-left:3px solid var(--accent);line-height:1.4;
     }
     .review-full h4:first-child{margin-top:0}
+    .review-full blockquote + blockquote{margin-top:1em}
     .review-full blockquote cite{display:block;margin-top:.35em;font-style:normal;font-family:var(--font);font-size:.75rem;color:var(--text3)}
     .review-full .review-source{margin-top:2em;font-family:var(--font);font-size:.75rem;line-height:1.6;color:var(--text3)}
 
@@ -143,9 +126,13 @@
     .footer-link:hover{color:var(--primary)}
 
     @media(max-width:520px){
-      nav{gap:1rem;font-size:.85rem}
-      .review{grid-template-columns:44px 1fr}
-      .review-spine span{font-size:.8rem}
+      header{flex-wrap:wrap}
+      nav{gap:.25rem;font-size:.9375rem}
+      nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem}
+      .review{grid-template-columns:1fr}
+      .review-spine{padding:.6rem 1.25rem;justify-content:flex-start}
+      .review-spine span{writing-mode:horizontal-tb}
+      .review-full{font-size:1rem;line-height:2}
       .review-body{padding:1.25rem 1.25rem 1.375rem}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -192,19 +179,12 @@
               </div>
               <h3 class="review-title">「超」独学法</h3>
               <p class="review-author">野口悠紀雄 ／ 角川新書</p>
-              <p class="review-summary">本書の言う通り、今は20～30年前と違って、独学の環境が整っている。特に語学の学習は、インターネットやAIによって格段に独学しやすくなっている。</p>
-              <details>
-                <summary>
-                  <span class="when-closed">感想を読む</span><span class="when-open">閉じる</span>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-                </summary>
-                <div class="review-full">
-                  <p>本書の言う通り、今は20～30年前と違って、独学の環境が整っている。特に語学の学習は、インターネットやAIによって格段に独学しやすくなっている。</p>
-                  <p>本書では通勤通学の2時間を使えば2年で英語をマスターできると書いてあるが、何のための英語か、会計用語なのか、料理用語なのか、ビジネスで使う言葉はその分野によって違うので、何の分野の語学を習得するのか、を明確にすることも大切だと思った。</p>
-                  <p>円安で海外に行きづらくなったなど、マイナスな感情もあるが、いい時代に生まれたことを感謝しないといけないと思いました。</p>
-                  <p>また、この本を読んで、本に線を書いたり、折り目を付けたり、書き込んだり、自分なりに読んでいいと思えました。</p>
-                </div>
-              </details>
+              <div class="review-full">
+                <p>本書の言う通り、今は20〜30年前と違って、独学の環境が整っています。特に語学は、インターネットやAIのおかげで格段に学びやすくなりました。</p>
+                <p>本書では、通勤・通学の2時間を使えば2年で英語をマスターできると書かれています。ただ、ビジネスで使う言葉は、会計なのか料理なのかといった分野によって大きく異なります。何のために、どの分野の語学を身につけるのかをはっきりさせることも大切だと思いました。</p>
+                <p>円安で海外に行きづらくなるなど、残念に感じることもあります。それでも、これだけ学びやすい時代に生まれたことに感謝したいと思いました。</p>
+                <p>また、本に線を引いたり、折り目を付けたり、書き込んだりと、自分なりの読み方をしてよいのだと思えるようになりました。</p>
+              </div>
             </div>
           </article>
         </li>
@@ -219,21 +199,31 @@
               </div>
               <h3 class="review-title">嫌われる勇気</h3>
               <p class="review-author">岸見一郎・古賀史健 ／ ダイヤモンド社</p>
-              <p class="review-summary">人に嫌われても気にしないで我が道を行く、というと一見、欧米的な価値観のように思えますが、本書では「自分軸で考える」という意味で使われています。</p>
-              <details>
-                <summary>
-                  <span class="when-closed">感想を読む</span><span class="when-open">閉じる</span>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
-                </summary>
-                <div class="review-full">
-                  <p>この本は、うじうじした青年とアドラー哲学を知り尽くした哲人のやりとりで、ずっと進みます。</p>
-                  <p>人に嫌われても気にしないで我が道を行く、というと一見、欧米的、西洋的な価値観のように思えますよね。しかし、自分軸で考えるという意味で本書では使われています。</p>
-                  <blockquote>われわれは「他者の期待を満たすために生きているのではない」のです。<cite>（P135）</cite></blockquote>
-                  <p>原因論でなく目的論で考える、という考え方も新しくて面白いと思いました。</p>
-                  <blockquote>「外に出たくないから、不安という感情をつくり出している」と考えるのです。<cite>（P27）</cite></blockquote>
-                  <p class="review-source">引用元：岸見一郎・古賀史健『嫌われる勇気』ダイヤモンド社</p>
-                </div>
-              </details>
+              <div class="review-full">
+                <p>この本は、悩みを抱えた青年と、アドラー心理学を知り尽くした哲人との対話だけで進んでいきます。</p>
+                <p>「人に嫌われても気にせず、我が道を行く」と聞くと、一見、欧米的な価値観のように思えます。しかし本書では、他人の評価ではなく、自分を軸にして考えるという意味で使われています。</p>
+                <p>また、原因論ではなく目的論で考えるという視点も新鮮で、面白いと思いました。</p>
+                <h4>印象的だった本書の言葉</h4>
+                <blockquote>ご友人は「不安だから、外に出られない」のではありません。順番は逆で「外に出たくないから、不安という感情をつくり出している」と考えるのです。<cite>（P27）</cite></blockquote>
+                <blockquote>要するに、怒りとは出し入れ可能な「道具」なのです。<cite>（P35）</cite></blockquote>
+                <blockquote>「大切なのはなにが与えられているかではなく、与えられたものをどう使うかである」と。<cite>（P44）</cite></blockquote>
+                <blockquote>むしろアドラーの目的論は「これまでの人生になにがあったとしても、今後の人生をどう生きるかについてなんの影響もない」といっているのです。<cite>（P56）</cite></blockquote>
+                <blockquote>誰とも競争することなく、ただ前を向いて歩いていけばいいのです。<cite>（P92）</cite></blockquote>
+                <blockquote>いいですか、われわれは「他者の期待を満たすために生きているのではない」のです。<cite>（P135）</cite></blockquote>
+                <blockquote>「自分が自分のために自分の人生を生きていないのであれば、いったい誰が自分のために生きてくれるだろうか」と。<cite>（P135）</cite></blockquote>
+                <blockquote>他者もまた「あなたの期待を満たすために生きているのではない」のです。相手が自分の思うとおりに動いてくれなくても、怒ってはいけません。それが当たり前なのです。<cite>（P136）</cite></blockquote>
+                <blockquote>いいですか、信じるという行為もまた、課題の分離なのです。相手のことを信じること。これはあなたの課題です。しかし、あなたの期待や信頼に対して相手がどう動くかは、他者の課題なのです。<cite>（P145）</cite></blockquote>
+                <blockquote>自らの生について、あなたにできるのは「自分の信じる最善の道を選ぶこと」、それだけです。一方で、その選択について他者がどのような評価を下すのか。これは他者の課題であって、あなたにはどうにもできない話です。<cite>（P147）</cite></blockquote>
+                <blockquote>仕事とは、社内の人間から気に入れれることでは無いはずです。<br>上司があなたのことを嫌っている。しかも、明らかに理不尽な理由によって嫌っている。だとすればもう、こちらからすり寄る必要などないのです。<cite>（P148）</cite></blockquote>
+                <blockquote>つまり他者貢献とは、「わたし」を捨てて誰かに尽くすことでは無く、むしろ「わたし」の価値を実感するためにこそ、なされるものなのです。<cite>（P238）</cite></blockquote>
+                <blockquote>そして他者に無条件の信頼を寄せて、人々は自分の仲間だと思えているからこそ、「他者貢献」することができる。<cite>（P242）</cite></blockquote>
+                <blockquote>計画的な人生など、それが必要か不必要かという以前に、不可能なのです。<cite>（P265）</cite></blockquote>
+                <blockquote>人生とは、いまこの瞬間をくるくるとダンスをするように生きる、連続する刹那なのです。<cite>（P266）</cite></blockquote>
+                <blockquote>執筆と言うダンスを踊り、作家になった人もいるかもしれません。もちろん、それぞれ別の場所に行きつくこともあります。でも、いずれの生も「途上」で終わったわけではない。ダンスを踊っている「いま、ここ」が充実していれば、それでいいのです。<cite>（P266）</cite></blockquote>
+                <blockquote>ダンスにおいては、踊ることそれ自体が目的であって、ダンスによってどこかに到達しようとは誰も思わないでしょう。無論、踊った結果としてどこかに到達することはあります。踊っているのですから、その場にとどまることはありません。しかし、目的地は存在しないのです。<cite>（P266）</cite></blockquote>
+                <blockquote>もちろん、なんらかの事情でピラミッドにたどり着けなかったとしても、「旅」をしなかったことにはならない。それがエネルゲイア的な人生です。<cite>（P268）</cite></blockquote>
+                <p class="review-source">引用元：岸見一郎・古賀史健『嫌われる勇気』ダイヤモンド社</p>
+              </div>
             </div>
           </article>
         </li>
