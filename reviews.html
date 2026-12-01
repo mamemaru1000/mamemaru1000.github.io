@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="まめ丸の読書感想 — 読んだ本の記録と感想。">
+  <meta property="og:title" content="読書感想 — まめ丸">
+  <meta property="og:description" content="まめ丸が読んだ本の記録と感想。">
+  <meta property="og:url" content="https://mamemaru1000.github.io/reviews.html">
+  <meta property="og:type" content="website">
+  <title>読書感想 — まめ丸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #faf8f4;
+      --bg2:       #f2ede4;
+      --text:      #2e2b27;
+      --text2:     #5a5249;
+      --text3:     #8a7e72;
+      --primary:   #7d6b5a;
+      --primary-h: #5c4d3f;
+      --accent:    #b89a6a;
+      --border:    rgba(190,172,148,0.35);
+      --border-h:  rgba(190,172,148,0.65);
+      --card:      rgba(255,255,255,0.82);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 6px 24px rgba(0,0,0,0.07);
+      --radius-sm: 0.75rem;
+      --radius-md: 1.25rem;
+      --font: "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+      --serif: "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{
+      margin:0;padding:0;
+      font-family:var(--font);
+      background-color:var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%,rgba(185,160,120,.12) 0%,transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%,rgba(140,110,80,.08) 0%,transparent 60%);
+      min-height:100vh;color:var(--text);line-height:1.7;
+    }
+    a{color:var(--primary);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--primary-h)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+    .container{max-width:760px;margin:0 auto;padding:0 1.5rem 5rem}
+
+    /* Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      padding:1.75rem 0 1.5rem;border-bottom:1px solid var(--border);
+    }
+    .site-name{font-size:1.125rem;font-weight:700;letter-spacing:.04em;margin:0;color:var(--text)}
+    .site-name a{color:inherit}
+    nav{display:flex;gap:1.5rem;font-size:.9rem;font-weight:500}
+    nav a{color:var(--text3);padding-bottom:2px;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+    nav a:hover,nav a.active{color:var(--text);border-bottom-color:var(--accent)}
+
+    /* Page Hero */
+    .page-hero{margin-top:3.5rem;margin-bottom:3rem}
+    .page-eyebrow{font-size:.8125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+    .page-title{font-size:clamp(1.875rem,5vw,2.75rem);font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0 0 .9rem;color:var(--text)}
+    .page-desc{font-size:1rem;color:var(--text2);margin:0;max-width:480px}
+
+    /* Review list */
+    .review-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.5rem}
+
+    .review{
+      display:grid;grid-template-columns:64px 1fr;
+      background:var(--card);border:1px solid var(--border);
+      border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm);
+    }
+    /* 本の背表紙 — 色は各記事の style="--book:#xxxxxx" で変更 */
+    .review-spine{
+      --book:#7d6b5a;
+      background:var(--book);
+      background-image:linear-gradient(90deg,rgba(255,255,255,.14) 0,rgba(255,255,255,0) 30%,rgba(0,0,0,.12) 100%);
+      display:flex;align-items:center;justify-content:center;padding:1.25rem 0;
+    }
+    .review-spine span{
+      writing-mode:vertical-rl;
+      font-family:var(--serif);font-weight:700;font-size:.9rem;letter-spacing:.12em;
+      color:rgba(255,255,255,.92);
+      max-height:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+
+    .review-body{padding:1.5rem 1.625rem 1.5rem}
+    .review-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-bottom:.6rem}
+    .review-tag{
+      display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;
+      color:var(--accent);background:rgba(184,154,106,.12);border:1px solid rgba(184,154,106,.25);
+      padding:.15rem .55rem;border-radius:100px;
+    }
+    .review-date{font-size:.75rem;color:var(--text3)}
+    .review-title{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.45;margin:0 0 .25rem;color:var(--text)}
+    .review-author{font-size:.8125rem;color:var(--text3);margin:0 0 1rem}
+    .review-summary{font-size:.9375rem;color:var(--text2);margin:0}
+
+    /* 続きを読む */
+    .review details{margin-top:1rem}
+    .review summary{
+      list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4em;
+      font-size:.8125rem;font-weight:600;color:var(--primary);
+      padding:.45rem 1rem;border:1px solid var(--border);border-radius:100px;background:rgba(255,255,255,.5);
+      transition:background .2s,border-color .2s,color .2s;
+    }
+    .review summary::-webkit-details-marker{display:none}
+    .review summary:hover{background:var(--bg2);border-color:var(--border-h);color:var(--primary-h)}
+    .review summary svg{width:13px;height:13px;transition:transform .2s}
+    .review details[open] summary svg{transform:rotate(180deg)}
+    .review summary .when-open{display:none}
+    .review details[open] summary .when-open{display:inline}
+    .review details[open] summary .when-closed{display:none}
+
+    .review-full{
+      margin-top:1.25rem;padding-top:1.25rem;border-top:1px dashed var(--border-h);
+      font-family:var(--serif);font-size:.96875rem;line-height:1.95;color:var(--text);
+    }
+    .review-full p{margin:0 0 1em}
+    .review-full p:last-child{margin-bottom:0}
+    .review-full blockquote{
+      margin:1.25em 0;padding:.25em 0 .25em 1.1em;border-left:3px solid var(--accent);color:var(--text2);
+    }
+
+    .review-full h4{
+      font-family:var(--font);font-size:.875rem;font-weight:700;color:var(--primary);
+      margin:2em 0 .75em;padding-left:.6em;border-left:3px solid var(--accent);line-height:1.4;
+    }
+    .review-full h4:first-child{margin-top:0}
+    .review-full blockquote cite{display:block;margin-top:.35em;font-style:normal;font-family:var(--font);font-size:.75rem;color:var(--text3)}
+    .review-full .review-source{margin-top:2em;font-family:var(--font);font-size:.75rem;line-height:1.6;color:var(--text3)}
+
+    /* Footer */
+    footer{
+      margin-top:5rem;border-top:1px solid var(--border);padding-top:2rem;
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+    }
+    .footer-copy{font-size:.8125rem;color:var(--text3);margin:0}
+    .footer-link{font-size:.8125rem;color:var(--text3)}
+    .footer-link:hover{color:var(--primary)}
+
+    @media(max-width:520px){
+      nav{gap:1rem;font-size:.85rem}
+      .review{grid-template-columns:44px 1fr}
+      .review-spine span{font-size:.8rem}
+      .review-body{padding:1.25rem 1.25rem 1.375rem}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1 class="site-name"><a href="index.html">まめ丸</a></h1>
+      <nav aria-label="メインメニュー">
+        <a href="index.html">ホーム</a>
+        <a href="works.html">作品集</a>
+        <a href="reviews.html" class="active">読書感想</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <div class="page-hero">
+        <p class="page-eyebrow">Reading</p>
+        <h2 class="page-title">読書感想</h2>
+        <p class="page-desc">読んだ本の記録と、そのとき考えたことを残しています。</p>
+      </div>
+
+      <ol class="review-list" reversed>
+
+        <!--
+          ===== 新しい感想を追加するとき =====
+          下の <li> ～ </li> をまるごとコピーして、このコメントのすぐ下（一番上）に貼り付けてください。
+          新しいものが上に並びます。
+          ・style="--book:#xxxxxx" … 背表紙の色（好きな色に変更）
+          ・背表紙の文字 / タイトル / 著者 / 日付 / ジャンル / 要約 / 本文 を書き換え
+          ・本文の段落は <p>…</p>、引用は <blockquote>…</blockquote>
+        -->
+
+        <li>
+          <article class="review">
+            <div class="review-spine" style="--book:#5d7a6a" aria-hidden="true"><span>「超」独学法</span></div>
+            <div class="review-body">
+              <div class="review-meta">
+                <span class="review-tag">学び・自己啓発</span>
+                <time class="review-date" datetime="2026-12">2026.12</time>
+              </div>
+              <h3 class="review-title">「超」独学法</h3>
+              <p class="review-author">野口悠紀雄 ／ 角川新書</p>
+              <p class="review-summary">本書の言う通り、今は20～30年前と違って、独学の環境が整っている。特に語学の学習は、インターネットやAIによって格段に独学しやすくなっている。</p>
+              <details>
+                <summary>
+                  <span class="when-closed">感想を読む</span><span class="when-open">閉じる</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </summary>
+                <div class="review-full">
+                  <p>本書の言う通り、今は20～30年前と違って、独学の環境が整っている。特に語学の学習は、インターネットやAIによって格段に独学しやすくなっている。</p>
+                  <p>本書では通勤通学の2時間を使えば2年で英語をマスターできると書いてあるが、何のための英語か、会計用語なのか、料理用語なのか、ビジネスで使う言葉はその分野によって違うので、何の分野の語学を習得するのか、を明確にすることも大切だと思った。</p>
+                  <p>円安で海外に行きづらくなったなど、マイナスな感情もあるが、いい時代に生まれたことを感謝しないといけないと思いました。</p>
+                  <p>また、この本を読んで、本に線を書いたり、折り目を付けたり、書き込んだり、自分なりに読んでいいと思えました。</p>
+                </div>
+              </details>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="review">
+            <div class="review-spine" style="--book:#8a6a4f" aria-hidden="true"><span>嫌われる勇気</span></div>
+            <div class="review-body">
+              <div class="review-meta">
+                <span class="review-tag">心理学・哲学</span>
+                <time class="review-date" datetime="2026-12">2026.12</time>
+              </div>
+              <h3 class="review-title">嫌われる勇気</h3>
+              <p class="review-author">岸見一郎・古賀史健 ／ ダイヤモンド社</p>
+              <p class="review-summary">人に嫌われても気にしないで我が道を行く、というと一見、欧米的な価値観のように思えますが、本書では「自分軸で考える」という意味で使われています。</p>
+              <details>
+                <summary>
+                  <span class="when-closed">感想を読む</span><span class="when-open">閉じる</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                </summary>
+                <div class="review-full">
+                  <p>この本は、うじうじした青年とアドラー哲学を知り尽くした哲人のやりとりで、ずっと進みます。</p>
+                  <p>人に嫌われても気にしないで我が道を行く、というと一見、欧米的、西洋的な価値観のように思えますよね。しかし、自分軸で考えるという意味で本書では使われています。</p>
+                  <blockquote>われわれは「他者の期待を満たすために生きているのではない」のです。<cite>（P135）</cite></blockquote>
+                  <p>原因論でなく目的論で考える、という考え方も新しくて面白いと思いました。</p>
+                  <blockquote>「外に出たくないから、不安という感情をつくり出している」と考えるのです。<cite>（P27）</cite></blockquote>
+                  <p class="review-source">引用元：岸見一郎・古賀史健『嫌われる勇気』ダイヤモンド社</p>
+                </div>
+              </details>
+            </div>
+          </article>
+        </li>
+
+      </ol>
+
+    </main>
+
+    <footer>
+      <p class="footer-copy">&copy; 2025 まめ丸</p>
+      <a class="footer-link" href="index.html">← ホームへ戻る</a>
+    </footer>
+
+  </div>
+</body>
+</html>
