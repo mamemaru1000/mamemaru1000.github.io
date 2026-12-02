@@ -117,6 +117,19 @@
     .review-full blockquote cite{display:block;margin-top:.35em;font-style:normal;font-family:var(--font);font-size:.75rem;color:var(--text3)}
     .review-full .review-source{margin-top:2em;font-family:var(--font);font-size:.75rem;line-height:1.6;color:var(--text3)}
 
+    /* 本のリスト */
+    html{scroll-behavior:smooth}
+    .review{scroll-margin-top:1.5rem}
+    .book-index{margin:0 0 2.5rem}
+    .book-index-title{font-size:.8125rem;font-weight:700;letter-spacing:.1em;color:var(--text3);margin:0 0 .75rem}
+    .book-index ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+    .book-index li{border-bottom:1px solid var(--border)}
+    .book-index a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;min-height:48px;padding:.75rem .25rem;color:var(--text)}
+    .book-index a:hover{color:var(--primary-h);background:rgba(255,255,255,.5)}
+    .bi-name{font-weight:700;font-size:.9375rem}
+    .bi-author{font-size:.8125rem;color:var(--text3);text-align:right}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
     /* Footer */
     footer{
       margin-top:5rem;border-top:1px solid var(--border);padding-top:2rem;
@@ -160,6 +173,15 @@
         <p class="page-desc">ビジネスで成果を出すには、スキルだけでなく考え方も大切だという考えのもと、読書会に参加しています。ここでは読書会の感想文とは別に、自分なりに考えたことを時間をかけてまとめています。</p>
       </div>
 
+      <!-- 本のリスト：感想を追加したら、ここにも1行追加してください（href="#○○" は感想の id と同じにします） -->
+      <div class="book-index" role="navigation" aria-label="本のリスト">
+        <h3 class="book-index-title">本のリスト</h3>
+        <ul>
+          <li><a href="#dokugaku"><span class="bi-name">「超」独学法</span><span class="bi-author">野口悠紀雄</span></a></li>
+          <li><a href="#kirawareru"><span class="bi-name">嫌われる勇気</span><span class="bi-author">岸見一郎・古賀史健</span></a></li>
+        </ul>
+      </div>
+
       <ol class="review-list" reversed>
 
         <!--
@@ -169,10 +191,11 @@
           ・style="--book:#xxxxxx" … 背表紙の色（好きな色に変更）
           ・背表紙の文字 / タイトル / 著者 / 日付 / ジャンル / 要約 / 本文 を書き換え
           ・本文の段落は <p>…</p>、引用は <blockquote>…</blockquote>
+          ・<article class="review" id="○○"> の id を英字で付け、上の「本のリスト」にも1行追加
         -->
 
         <li>
-          <article class="review">
+          <article class="review" id="dokugaku">
             <div class="review-spine" style="--book:#5d7a6a" aria-hidden="true"><span>「超」独学法</span></div>
             <div class="review-body">
               <div class="review-meta">
@@ -197,7 +220,7 @@
         </li>
 
         <li>
-          <article class="review">
+          <article class="review" id="kirawareru">
             <div class="review-spine" style="--book:#8a6a4f" aria-hidden="true"><span>嫌われる勇気</span></div>
             <div class="review-body">
               <div class="review-meta">
@@ -211,6 +234,7 @@
                 <p>「嫌われる勇気」というタイトルだけを見ると、「人に嫌われても気にせず、我が道を行く」という個人主義的な価値観のように見えます。しかし本書で語られているのは、他人の評価に振り回されず、自分を軸にして生きるという考え方でした。</p>
                 <p>また、過去の「原因」ではなく、その人の「目的」から行動を考える目的論の視点は新鮮で、面白く感じました。</p>
                 <p>他者貢献など、まだ十分に理解できていない部分もあります。それでも、その場の感情に流されるのではなく、目的に沿って考えることを日々の中で実践していきたいです。</p>
+                <p>本書にある「他者に無条件の信頼を寄せる」という考え方は、もしかすると東洋哲学の「道（タオ）」の思想のように、自分と他人、自分と世界を区別しないという考えに近いのかもしれません（参考：しんめいP『自分とか、ないから。』）。</p>
                 <h4>印象的だった本書の言葉</h4>
                 <blockquote>ご友人は「不安だから、外に出られない」のではありません。順番は逆で「外に出たくないから、不安という感情をつくり出している」と考えるのです。<cite>（P27）</cite></blockquote>
                 <blockquote>要するに、怒りとは出し入れ可能な「道具」なのです。<cite>（P35）</cite></blockquote>
