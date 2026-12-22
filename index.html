@@ -113,9 +113,23 @@
     .work-card:hover .work-arrow{background:var(--bg2);border-color:var(--border-h);transform:translateX(2px)}
     .work-arrow svg{width:16px;height:16px}
 
+    /* Placeholder（作品集と同じ） */
+    .work-thumb--placeholder{
+      width:100%;aspect-ratio:16/9;
+      background:linear-gradient(135deg,#e2d8cc 0%,#cdc0b0 100%);
+      display:flex;align-items:center;justify-content:center;position:relative;
+    }
+    .work-thumb--placeholder::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 40% 40%,rgba(255,255,255,.3) 0%,transparent 60%)}
+    .placeholder-icon{position:relative;color:rgba(120,100,80,.45)}
+    .placeholder-icon svg{width:36px;height:36px}
+    .work-meta{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem}
+    .work-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:rgba(184,154,106,.12);border:1px solid rgba(184,154,106,.25);padding:.15rem .55rem;border-radius:100px}
+    .work-card--placeholder{opacity:.5;pointer-events:none}
+    .work-card--placeholder .work-title{color:var(--text3)}
+
     /* Links */
     .links-block{margin-bottom:3.5rem}
-    .link-list{display:flex;flex-direction:column;gap:.75rem}
+    .link-list{display:flex;flex-direction:column;gap:.75rem;list-style:none;margin:0;padding:0}
     .link-card{
       display:flex;align-items:center;gap:1rem;padding:1.125rem 1.25rem;
       background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);
@@ -177,23 +191,22 @@
           <a class="section-more" href="works.html">すべて見る →</a>
         </div>
 
-        <a class="work-card" href="works.html" aria-label="作品集を見る">
-          <div class="work-video-wrap">
-            <video src="hamster001.mp4" poster="hamster001-poster.png"
-                   autoplay muted loop playsinline
-                   aria-label="日本の田舎暮らしを楽しむジャンガリアンハムスター">
-            </video>
+        <div class="work-card work-card--placeholder" aria-hidden="true">
+          <div class="work-thumb--placeholder">
+            <div class="placeholder-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
           </div>
           <div class="work-body">
             <div>
-              <h4 class="work-title">日本の田舎暮らしを楽しむジャンガリアンハムスター</h4>
-              <p class="work-desc">Pollo AIを使って制作したAI生成動画作品です。</p>
+              <div class="work-meta"><span class="work-tag">Coming soon</span></div>
+              <h4 class="work-title">近日公開</h4>
+              <p class="work-desc">準備中です。</p>
             </div>
-            <span class="work-arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
           </div>
-        </a>
+        </div>
       </section>
 
       <section class="links-block" aria-labelledby="reading-heading">
