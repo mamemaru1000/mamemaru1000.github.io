@@ -120,6 +120,8 @@
     .work-card:hover .work-btn{background:var(--bg2);border-color:var(--border-h);color:var(--primary-h);transform:translateX(2px)}
     .work-btn svg{width:13px;height:13px}
 
+    .work-note{font-size:.75rem;color:var(--text3);margin:-.5rem 0 0;line-height:1.6}
+
     /* Placeholder card */
     .work-card--placeholder{opacity:.5;pointer-events:none}
     .work-card--placeholder .work-title{color:var(--text3)}
@@ -160,19 +162,22 @@
       <section aria-label="作品一覧">
         <div class="works-grid">
 
-          <!-- Placeholder 1 -->
-          <article class="work-card work-card--placeholder" aria-hidden="true">
-            <div class="work-thumb--placeholder">
-              <div class="placeholder-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-                </svg>
-              </div>
+          <!-- Work 1: 映画予告編風CM -->
+          <article class="work-card">
+            <div class="work-video-wrap">
+              <video src="mamemaru_trailer.mp4" poster="mamemaru_trailer-poster.jpg"
+                     controls preload="metadata" playsinline
+                     aria-label="映画予告編風CM　まめ丸は、これからどんな動画をつくる？">
+              </video>
             </div>
             <div class="work-body">
-              <div class="work-meta"><span class="work-tag">Coming soon</span></div>
-              <h3 class="work-title">近日公開</h3>
-              <p class="work-desc">準備中です。</p>
+              <div class="work-meta">
+                <span class="work-tag">映像編集</span>
+                <span class="work-year">2026</span>
+              </div>
+              <h3 class="work-title">映画予告編風CM「まめ丸は、これからどんな動画をつくる？」</h3>
+              <p class="work-desc">フリー素材の写真・イラスト・動画と効果音を組み合わせた、約40秒の予告編パロディ。前半はシリアス、後半は一転してコメディに。</p>
+              <p class="work-note">効果音は、フリー効果音の効果音ラボ様、効果音辞典様よりお借りしています。</p>
             </div>
           </article>
 

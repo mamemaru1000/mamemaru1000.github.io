@@ -110,6 +110,8 @@
       border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
       color:var(--primary);transition:background .2s,border-color .2s,transform .2s;
     }
+    a.work-body{color:inherit}
+    a.work-body:hover{color:inherit}
     .work-card:hover .work-arrow{background:var(--bg2);border-color:var(--border-h);transform:translateX(2px)}
     .work-arrow svg{width:16px;height:16px}
 
@@ -126,6 +128,8 @@
     .work-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:rgba(184,154,106,.12);border:1px solid rgba(184,154,106,.25);padding:.15rem .55rem;border-radius:100px}
     .work-card--placeholder{opacity:.5;pointer-events:none}
     .work-card--placeholder .work-title{color:var(--text3)}
+
+    .work-note{font-size:.75rem;color:var(--text3);margin:.5rem 0 0;line-height:1.6}
 
     /* Links */
     .links-block{margin-bottom:3.5rem}
@@ -191,21 +195,23 @@
           <a class="section-more" href="works.html">すべて見る →</a>
         </div>
 
-        <div class="work-card work-card--placeholder" aria-hidden="true">
-          <div class="work-thumb--placeholder">
-            <div class="placeholder-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
-              </svg>
-            </div>
+        <div class="work-card">
+          <div class="work-video-wrap">
+            <video src="mamemaru_trailer.mp4" poster="mamemaru_trailer-poster.jpg"
+                   controls preload="metadata" playsinline
+                   aria-label="映画予告編風CM　まめ丸は、これからどんな動画をつくる？">
+            </video>
           </div>
-          <div class="work-body">
+          <a class="work-body" href="works.html">
             <div>
-              <div class="work-meta"><span class="work-tag">Coming soon</span></div>
-              <h4 class="work-title">近日公開</h4>
-              <p class="work-desc">準備中です。</p>
+              <h4 class="work-title">映画予告編風CM「まめ丸は、これからどんな動画をつくる？」</h4>
+              <p class="work-desc">シリアスからコメディへ一転する、約40秒の予告編パロディです。</p>
+              <p class="work-note">効果音は、フリー効果音の効果音ラボ様、効果音辞典様よりお借りしています。</p>
             </div>
-          </div>
+            <span class="work-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </a>
         </div>
       </section>
 
